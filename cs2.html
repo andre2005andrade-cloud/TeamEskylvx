@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<title>ESKYVX | CS2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<div class="logo" onclick="window.location.href='index.html'">
+<img src="images/logo_white.png" class="logo-img">
+ESKY<span>VX</span>
+</div>
+
+<nav id="nav">
+  <a href="index.html" data-i18n="navHome"></a>
+  <a href="about.html" data-i18n="navAbout"></a>
+  <a href="team.html" data-i18n="navTeam"></a>
+
+  <div class="dropdown">
+    <a href="#" class="dropbtn" onclick="toggleDropdown(event)" data-i18n="navGames"></a>
+    <div class="dropdown-content">
+      <a href="cs2.html">CS2</a>
+      <a href="r6.html">R6 Siege X</a>
+    </div>
+  </div>
+
+  <!-- 🌍 agora faz parte do nav (logo aparece no menu hamburger) -->
+  <div class="lang-dropdown">
+    <button class="lang-btn" onclick="toggleLangDropdown(event)">🌍</button>
+    <div class="lang-menu">
+      <div onclick="setLanguage('pt')">🇵🇹 Português</div>
+      <div onclick="setLanguage('en')">🇬🇧 English</div>
+      <div onclick="setLanguage('es')">🇪🇸 Español</div>
+      <div onclick="setLanguage('fr')">🇫🇷 Français</div>
+    </div>
+  </div>
+</nav>
+
+<div class="hamburger" onclick="toggleMenu()">
+<span></span><span></span><span></span>
+</div>
+</header>
+
+<section class="hero small">
+<h1 data-i18n="csTitle"></h1>
+<p data-i18n="csSubtitle"></p>
+</section>
+
+<section class="section reveal">
+<h2 data-i18n="csAboutTitle"></h2>
+<p data-i18n="csAboutText"></p>
+</section>
+
+<section class="section dark reveal">
+<h2 data-i18n="csStyleTitle"></h2>
+<p data-i18n="csStyleText"></p>
+</section>
+
+<footer>© 2026 ESKYVX</footer>
+
+<script src="script.js"></script>
+<script src="i18n.js"></script>
+</body>
+</html>
