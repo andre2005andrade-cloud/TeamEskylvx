@@ -9,18 +9,18 @@ const translations = {
     navGames: "Jogos",
 
     /* INDEX */
-    heroTitle: "ESKYVX",
+    heroTitle: "ESKLYVX",
     heroSubtitle: "Uma Equipa criada para crescer no E-Sports Competitivo",
 
-    mainIntroTitle: "Bem-vindo à ESKYVX E-Sports!",
+    mainIntroTitle: "Bem-vindo à ESKLYVX E-Sports!",
     mainIntroText: "Somos uma organização competitiva focada em performance e crescimento.",
 
     teamSummaryTitle: "Quem Somos",
-    teamSummaryText: "A ESKYVX compete em CS2 e Rainbow Six Siege X em PC e Consola com foco total em evolução competitiva.",
+    teamSummaryText: "A ESKLYVX compete em CS2 e Rainbow Six Siege X em PC e Consola com foco total em evolução competitiva.",
 
     /* ABOUT */
     aboutTitle: "Sobre Nós",
-    aboutIntro: "A ESKYVX é uma organização dedicada ao competitivo de alto nível.",
+    aboutIntro: "A ESKLYVX é uma organização dedicada ao competitivo de alto nível.",
     whoWeAre: "Quem Somos",
     whoText: "Somos jogadores dedicados com mentalidade competitiva.",
     missionTitle: "Nossa Missão",
@@ -54,17 +54,17 @@ const translations = {
     navTeam: "Team",
     navGames: "Games",
 
-    heroTitle: "ESKYVX",
+    heroTitle: "ESKLYVX",
     heroSubtitle: "A Team built to grow in Competitive E-Sports",
 
-    mainIntroTitle: "Welcome to ESKYVX",
+    mainIntroTitle: "Welcome to ESKLYVX",
     mainIntroText: "We are a competitive organization focused on performance and growth.",
 
     teamSummaryTitle: "Who We Are",
-    teamSummaryText: "ESKYVX competes in CS2 and Rainbow Six Siege X on PC and Console with full competitive focus.",
+    teamSummaryText: "ESKLYVX competes in CS2 and Rainbow Six Siege X on PC and Console with full competitive focus.",
 
     aboutTitle: "About Us",
-    aboutIntro: "ESKYVX is an organization dedicated to high-level competitive gaming.",
+    aboutIntro: "ESKLYVX is an organization dedicated to high-level competitive gaming.",
     whoWeAre: "Who We Are",
     whoText: "Dedicated players with a competitive mindset.",
     missionTitle: "Our Mission",
@@ -95,10 +95,10 @@ const translations = {
     navTeam: "Equipo",
     navGames: "Juegos",
 
-    heroTitle: "ESKYVX",
+    heroTitle: "ESKLYVX",
     heroSubtitle: "Un equipo creado para crecer en E-Sports competitivos",
 
-    mainIntroTitle: "Bienvenido a ESKYVX",
+    mainIntroTitle: "Bienvenido a ESKLYVX",
     mainIntroText: "Somos una organización competitiva enfocada en rendimiento y crecimiento.",
 
     teamSummaryTitle: "Quiénes Somos",
@@ -136,10 +136,10 @@ const translations = {
     navTeam: "Équipe",
     navGames: "Jeux",
 
-    heroTitle: "ESKYVX",
+    heroTitle: "ESKLYVX",
     heroSubtitle: "Une équipe créée pour évoluer en E-Sports compétitifs",
 
-    mainIntroTitle: "Bienvenue chez ESKYVX",
+    mainIntroTitle: "Bienvenue chez ESKLYVX",
     mainIntroText: "Organisation compétitive axée sur la performance.",
 
     teamSummaryTitle: "Qui Sommes-Nous",
