@@ -65,6 +65,7 @@ fr:{
 }};
 const originalText=new WeakMap();
 let currentLang="pt";
+let languageObserver=null;
 function addLanguageControl(){
  if(!nav||$("#langBtn"))return;
  const wrap=document.createElement("div");wrap.className="language";
@@ -72,6 +73,7 @@ function addLanguageControl(){
  nav.appendChild(wrap);
 }
 function translate(lang){
+ languageObserver?.disconnect();
  currentLang=translations[lang]?lang:"pt";
  document.documentElement.lang=currentLang;
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
@@ -93,16 +95,18 @@ function translate(lang){
  const button=$("#langBtn");if(button)button.textContent=currentLang.toUpperCase()+"⌄";
  localStorage.setItem("esklyvx-lang",currentLang);
  const menuBox=$(".lang-menu");if(menuBox)menuBox.classList.remove("open");
+ if(languageObserver)languageObserver.observe(document.body,{childList:true,subtree:true});
 }
 function initLanguage(){
  addLanguageControl();
  const button=$("#langBtn");
  if(button)button.addEventListener("click",()=>$(".lang-menu")?.classList.toggle("open"));
  document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>translate(b.dataset.lang)));
+ languageObserver=new MutationObserver(records=>{
+  if(records.some(r=>r.addedNodes.length))translate(currentLang);
+ });
  const saved=localStorage.getItem("esklyvx-lang")||localStorage.getItem("lang")||"pt";
  translate(saved);
- const observer=new MutationObserver(records=>{if(records.some(r=>r.addedNodes.length))translate(currentLang);});
- observer.observe(document.body,{childList:true,subtree:true});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initLanguage,{once:true});else initLanguage();
 
