@@ -65,57 +65,17 @@ fr:{
 }};
 const originalText=new WeakMap();
 let currentLang="pt";
-let languageObserver=null;
-function addLanguageControl(){
- if(!nav||$("#langBtn"))return;
- const wrap=document.createElement("div");wrap.className="language";
- wrap.innerHTML='<button id="langBtn" aria-label="Change language">PT⌄</button><div class="lang-menu"><button type="button" data-lang="pt">Português</button><button type="button" data-lang="en">English</button><button type="button" data-lang="es">Español</button><button type="button" data-lang="fr">Français</button></div>';
- nav.appendChild(wrap);
-}
-function translate(lang){
- languageObserver?.disconnect();
- currentLang=translations[lang]?lang:"pt";
- document.documentElement.lang=currentLang;
- const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;
- while((node=walker.nextNode())){
-  const parent=node.parentElement;
-  if(!parent||parent.closest("script,style,textarea,input,select,option,[data-no-translate]"))continue;
-  if(!originalText.has(node))originalText.set(node,node.nodeValue);
-  const original=originalText.get(node),trimmed=original.trim();
-  const translated=translations[currentLang]?.[trimmed];
-  if(translated)node.nodeValue=original.replace(trimmed,translated);
-  else node.nodeValue=original;
- }
- document.querySelectorAll("[placeholder]").forEach(el=>{
-  if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.getAttribute("placeholder");
-  const source=el.dataset.originalPlaceholder;
-  el.setAttribute("placeholder",translations[currentLang]?.[source]||source);
- });
- const button=$("#langBtn");if(button)button.textContent=currentLang.toUpperCase()+"⌄";
- localStorage.setItem("esklyvx-lang",currentLang);
- const menuBox=$(".lang-menu");if(menuBox)menuBox.classList.remove("open");
- if(languageObserver)languageObserver.observe(document.body,{childList:true,subtree:true});
-}
-function initLanguage(){
- addLanguageControl();
- const button=$("#langBtn");
- if(button)button.addEventListener("click",()=>$(".lang-menu")?.classList.toggle("open"));
- document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>translate(b.dataset.lang)));
- languageObserver=new MutationObserver(records=>{
-  if(records.some(r=>r.addedNodes.length))translate(currentLang);
- });
- const saved=localStorage.getItem("esklyvx-lang")||localStorage.getItem("lang")||"pt";
- translate(saved);
-}
+function addLanguageControl(){if(!nav)return;const old=$("#langBtn")?.closest(".language");if(old)old.remove();let wrap=$("#languageSelect")?.closest(".language");if(!wrap){wrap=document.createElement("div");wrap.className="language";wrap.innerHTML='<label class="sr-only" for="languageSelect">Idioma</label><select id="languageSelect" aria-label="Escolher idioma"><option value="pt">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option></select>';nav.appendChild(wrap);}}
+function translate(lang){currentLang=translations[lang]?lang:"pt";document.documentElement.lang=currentLang;const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;while((node=walker.nextNode())){const parent=node.parentElement;if(!parent||parent.closest("script,style,textarea,input,select,option,[data-no-translate]"))continue;if(!originalText.has(node))originalText.set(node,node.nodeValue);const original=originalText.get(node),trimmed=original.trim(),translated=translations[currentLang]?.[trimmed];node.nodeValue=translated?original.replace(trimmed,translated):original;}document.querySelectorAll("[placeholder]").forEach(el=>{if(!el.dataset.originalPlaceholder)el.dataset.originalPlaceholder=el.getAttribute("placeholder");const source=el.dataset.originalPlaceholder;el.setAttribute("placeholder",translations[currentLang]?.[source]||source);});const select=$("#languageSelect");if(select)select.value=currentLang;localStorage.setItem("esklyvx-lang",currentLang);}
+function initLanguage(){addLanguageControl();const select=$("#languageSelect");if(select)select.addEventListener("change",()=>translate(select.value));translate(localStorage.getItem("esklyvx-lang")||localStorage.getItem("lang")||"pt");}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",initLanguage,{once:true});else initLanguage();
 
 const cfg=window.ESKLYVX_CONFIG||{},ready=cfg.supabaseUrl?.startsWith("https://")&&!cfg.supabaseUrl.includes("YOUR_")&&cfg.supabaseAnonKey&&!cfg.supabaseAnonKey.includes("YOUR_");
 const db=ready&&window.supabase?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
 const safe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function renderPlayers(target,division){const el=$(target);if(!el||!db)return;let q=db.from("players").select("id,nickname,real_name,role,game,division,country,photo_url,status").eq("status","active").order("created_at",{ascending:false});if(division)q=q.eq("division",division);const {data,error}=await q;if(error||!data?.length)return;el.innerHTML=data.map(p=>'<article class="player-card">'+(p.photo_url?'<img src="'+safe(p.photo_url)+'" alt="Player '+safe(p.nickname)+'">':'<div class="player-placeholder">ESKLY<span>VX</span></div>')+'<div class="player-info"><small>'+safe(p.game||p.division||"ESPORTS")+' · '+safe(p.country||"")+'</small><h3>'+safe(p.nickname)+'</h3><p>'+safe(p.role||"PLAYER")+'</p></div></article>').join("");}
-async function renderNews(target,limit){const el=$(target);if(!el||!db)return;const {data}=await db.from("news").select("id,title,excerpt,cover_url,category,published_at").eq("published",true).order("published_at",{ascending:false}).limit(limit||20);if(data?.length)el.innerHTML=data.map(n=>'<article class="news-card">'+(n.cover_url?'<img src="'+safe(n.cover_url)+'" alt="">':'<div class="news-placeholder">ESKLYVX</div>')+'<div><small>'+safe(n.category||"NEWS")+' · '+(n.published_at?new Date(n.published_at).toLocaleDateString(currentLang==="pt"?"pt-PT":currentLang):"")+'</small><h3>'+safe(n.title)+'</h3><p>'+safe(n.excerpt||"")+'</p></div></article>').join("");}
-async function renderMatches(target,division){const el=$(target);if(!el||!db)return;let q=db.from("matches").select("id,opponent,our_score,their_score,competition,played_at,division").eq("published",true).order("played_at",{ascending:false}).limit(12);if(division)q=q.eq("division",division);const {data}=await q;if(data?.length)el.innerHTML=data.map(m=>'<article class="match-row"><div><small>'+safe(m.competition||m.division)+' · '+(m.played_at?new Date(m.played_at).toLocaleDateString(currentLang==="pt"?"pt-PT":currentLang):"")+'</small><h3>ESKLYVX <span class="red">VS</span> '+safe(m.opponent)+'</h3></div><strong>'+m.our_score+' : '+m.their_score+'</strong></article>').join("");}
+async function renderPlayers(target,division){const el=$(target);if(!el||!db)return;let q=db.from("players").select("id,nickname,real_name,role,game,division,country,photo_url,status").eq("status","active").order("created_at",{ascending:false});if(division)q=q.eq("division",division);const {data,error}=await q;if(error||!data?.length)return;el.innerHTML=data.map(p=>'<article class="player-card">'+(p.photo_url?'<img src="'+safe(p.photo_url)+'" alt="Player '+safe(p.nickname)+'">':'<div class="player-placeholder">ESKLY<span>VX</span></div>')+'<div class="player-info"><small>'+safe(p.game||p.division||"ESPORTS")+' · '+safe(p.country||"")+'</small><h3>'+safe(p.nickname)+'</h3><p>'+safe(p.role||"PLAYER")+'</p></div></article>').join("");translate(currentLang);}
+async function renderNews(target,limit){const el=$(target);if(!el||!db)return;const {data}=await db.from("news").select("id,title,excerpt,cover_url,category,published_at").eq("published",true).order("published_at",{ascending:false}).limit(limit||20);if(data?.length)el.innerHTML=data.map(n=>'<article class="news-card">'+(n.cover_url?'<img src="'+safe(n.cover_url)+'" alt="">':'<div class="news-placeholder">ESKLYVX</div>')+'<div><small>'+safe(n.category||"NEWS")+' · '+(n.published_at?new Date(n.published_at).toLocaleDateString(currentLang==="pt"?"pt-PT":currentLang):"")+'</small><h3>'+safe(n.title)+'</h3><p>'+safe(n.excerpt||"")+'</p></div></article>').join("");translate(currentLang);}
+async function renderMatches(target,division){const el=$(target);if(!el||!db)return;let q=db.from("matches").select("id,opponent,our_score,their_score,competition,played_at,division").eq("published",true).order("played_at",{ascending:false}).limit(12);if(division)q=q.eq("division",division);const {data}=await q;if(data?.length)el.innerHTML=data.map(m=>'<article class="match-row"><div><small>'+safe(m.competition||m.division)+' · '+(m.played_at?new Date(m.played_at).toLocaleDateString(currentLang==="pt"?"pt-PT":currentLang):"")+'</small><h3>ESKLYVX <span class="red">VS</span> '+safe(m.opponent)+'</h3></div><strong>'+m.our_score+' : '+m.their_score+'</strong></article>').join("");translate(currentLang);}
 if(db){renderPlayers("#rosterGrid");renderPlayers("#csRoster","CS2");renderPlayers("#r6Roster","R6");renderNews("#newsGrid");renderNews("#homeNews",3);renderMatches("#csMatches","CS2");renderMatches("#r6Matches","R6");}
 const form=$("#contactForm");if(form)form.addEventListener("submit",async e=>{e.preventDefault();const status=$("#contactStatus");if(!db){status.textContent="The contact form is not configured yet. Please contact the organization through social media.";return;}const f=new FormData(form),payload={name:f.get("name"),email:f.get("email"),subject:f.get("subject"),message:f.get("message")};const {error}=await db.from("contact_messages").insert(payload);status.textContent=error?"Could not send your message. Please try again later.":"Message sent. Thank you for contacting ESKLYVX!";if(!error)form.reset();});
 })();
