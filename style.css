@@ -8,3 +8,6 @@
 .language select option{background:#151515;color:#fff}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:900px){.language{padding:8px}.language select{width:100%;min-width:0}}
+
+/* Keep the browser's native dropdown indicator visible */
+.language select{appearance:auto;-webkit-appearance:menulist;padding-right:8px}
